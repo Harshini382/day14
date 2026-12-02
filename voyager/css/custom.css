@@ -1,0 +1,1079 @@
+/* VOYAGER - CUSTOM STYLESHEET
+   Cream / Coffee / Deep Night / Burgundy
+ */
+
+/* 1. BRAND COLOURS */
+
+:root {
+    --cream: #F6F0E6;
+    --coffee: #6B4B3E;
+    --latte: #D8A078;
+    --orange: #E58A42;
+    --espresso: #30231E;
+
+    --body-bg: #F6F0E6;
+    --section-bg: #F0E8DC;
+    --card-bg: #FFFDF8;
+    --text-color: #30231E;
+    --muted-text: #806D61;
+    --border-color: rgba(107, 75, 62, 0.16);
+
+    --accent: #E58A42;
+    --accent-text: #FFFFFF;
+
+    --shadow: 0 10px 35px rgba(48, 35, 30, 0.08);
+}
+
+
+/* 2. DARK THEME */
+
+[data-theme="dark"] {
+
+    --body-bg: #111014;
+    --section-bg: #19171C;
+    --card-bg: #1D1A20;
+
+    --text-color: #E9DCCB;
+    --muted-text: #B8AAA0;
+
+    --border-color: rgba(215, 184, 140, 0.14);
+
+    --accent: #4B0000;
+    --accent-text: #F5EBDD;
+
+    --shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+}
+
+
+/* 3. GENERAL STYLES */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background-color: var(--body-bg);
+    color: var(--text-color);
+    font-family: 'DM Sans', sans-serif;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+.navbar-brand,
+.footer-brand {
+    font-family: 'Playfair Display', serif;
+}
+
+a {
+    text-decoration: none;
+}
+
+.section-padding {
+    padding: 100px 0;
+}
+
+
+/* 4. NAVBAR */
+
+.voyager-navbar {
+    background-color: var(--body-bg);
+    padding: 17px 0;
+
+    border-bottom: 1px solid var(--border-color);
+
+    transition: background-color 0.3s ease;
+}
+
+.navbar-brand {
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--text-color);
+}
+
+.navbar-brand span,
+.footer-brand span {
+    color: var(--orange);
+}
+
+.navbar-brand:hover {
+    color: var(--orange);
+}
+
+.nav-link {
+    color: var(--text-color);
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0 12px;
+
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--orange);
+}
+
+.navbar-toggler {
+    border-color: var(--border-color);
+}
+
+.navbar-toggler:focus {
+    box-shadow: none;
+}
+
+.navbar-toggler-icon {
+    filter: sepia(1) saturate(2);
+}
+
+.theme-toggle {
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+
+    background: transparent;
+    color: var(--text-color);
+
+    font-size: 17px;
+
+    transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+    background-color: var(--accent);
+    color: var(--accent-text);
+    border-color: var(--accent);
+}
+
+[data-theme="dark"] .navbar-toggler-icon {
+    filter: invert(1);
+}
+
+
+/* =========================================
+   5. HERO SECTION
+========================================= */
+
+.hero-section {
+    min-height: 88vh;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    background:
+        url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=2000")
+        center/cover no-repeat;
+
+    color: #FFFFFF;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(30, 20, 15, 0.82),
+            rgba(30, 20, 15, 0.48),
+            rgba(30, 20, 15, 0.08)
+        );
+}
+
+.hero-container {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-content {
+    max-width: 680px;
+    padding: 100px 0;
+}
+
+.hero-tag {
+    display: inline-block;
+
+    color: #F2C49C;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+
+    margin-bottom: 25px;
+}
+
+.hero-tag i {
+    margin-right: 8px;
+}
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+
+    font-size: clamp(48px, 7vw, 88px);
+
+    font-weight: 600;
+    line-height: 1.12;
+
+    margin-bottom: 25px;
+}
+
+.hero-content h1 span {
+    display: block;
+
+    color: #ECA66E;
+    font-style: italic;
+}
+
+.hero-content p {
+    max-width: 560px;
+
+    color: #F0E8DE;
+
+    font-size: 16px;
+    line-height: 1.9;
+
+    margin-bottom: 32px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.btn-explore {
+    background-color: var(--accent);
+    color: var(--accent-text);
+
+    padding: 14px 26px;
+
+    border: 1px solid var(--accent);
+    border-radius: 30px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: all 0.3s ease;
+}
+
+.btn-explore:hover {
+    background-color: var(--coffee);
+    border-color: var(--coffee);
+    color: #FFFFFF;
+    transform: translateY(-3px);
+}
+
+[data-theme="dark"] .btn-explore:hover {
+    background-color: #651010;
+    border-color: #651010;
+}
+
+.btn-explore i {
+    margin-left: 8px;
+}
+
+.btn-outline-voyager {
+    padding: 14px 26px;
+
+    border: 1px solid #FFFFFF;
+    border-radius: 30px;
+
+    color: #FFFFFF;
+    font-size: 14px;
+}
+
+.btn-outline-voyager:hover {
+    background-color: #FFFFFF;
+    color: #30231E;
+}
+
+.hero-note {
+    margin-top: 45px;
+
+    color: #E8D7C6;
+
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.hero-note i {
+    margin-right: 8px;
+    color: #ECA66E;
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 25px;
+
+    width: 100%;
+
+    padding: 0 5%;
+
+    display: flex;
+    justify-content: space-between;
+
+    color: #F0E8DE;
+
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+
+/* =========================================
+   6. SECTION HEADINGS
+========================================= */
+
+.section-heading {
+    max-width: 680px;
+    margin: 0 auto 55px;
+}
+
+.section-tag {
+    color: var(--orange);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.section-heading h2 {
+    margin: 18px 0;
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 600;
+
+    color: var(--text-color);
+}
+
+.section-heading h2 span {
+    color: var(--orange);
+    font-style: italic;
+}
+
+.section-heading p {
+    color: var(--muted-text);
+
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* 7. FEATURES SECTION */
+
+.features-section {
+    background-color: var(--body-bg);
+}
+
+.feature-card {
+    height: 100%;
+
+    padding: 35px 27px;
+
+    background-color: var(--card-bg);
+
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+
+    border-color: var(--orange);
+
+    box-shadow: var(--shadow);
+}
+
+.feature-icon {
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: rgba(229, 138, 66, 0.12);
+
+    color: var(--orange);
+
+    border-radius: 12px;
+
+    font-size: 25px;
+
+    margin-bottom: 25px;
+}
+
+[data-theme="dark"] .feature-icon {
+    background-color: rgba(75, 0, 0, 0.35);
+    color: #D7B88C;
+}
+
+.feature-card h4 {
+    color: var(--text-color);
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: 20px;
+    font-weight: 600;
+
+    margin-bottom: 15px;
+}
+
+.feature-card p {
+    color: var(--muted-text);
+
+    font-size: 14px;
+    line-height: 1.9;
+
+    margin: 0;
+}
+
+
+/* =========================================
+   8. DESTINATIONS SECTION
+========================================= */
+
+.destinations-section {
+    background-color: var(--section-bg);
+}
+
+.destination-search {
+    max-width: 480px;
+
+    margin: 0 auto 45px;
+
+    position: relative;
+}
+
+.destination-search i {
+    position: absolute;
+
+    top: 50%;
+    left: 18px;
+
+    transform: translateY(-50%);
+
+    color: var(--muted-text);
+
+    z-index: 2;
+}
+
+.destination-search input {
+    width: 100%;
+
+    padding: 15px 20px 15px 48px;
+
+    background-color: var(--card-bg);
+
+    color: var(--text-color);
+
+    border: 1px solid var(--border-color);
+    border-radius: 30px;
+
+    font-size: 14px;
+}
+
+.destination-search input:focus {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+
+    border-color: var(--orange);
+
+    box-shadow: 0 0 0 3px rgba(229, 138, 66, 0.12);
+}
+
+.destination-search input::placeholder {
+    color: var(--muted-text);
+}
+
+.voyager-spinner {
+    width: 42px;
+    height: 42px;
+
+    color: var(--orange);
+}
+
+#loadingSpinner p {
+    color: var(--muted-text);
+    font-size: 14px;
+}
+
+#destinationContainer {
+    min-height: 100px;
+}
+
+.destination-card {
+    height: 100%;
+
+    background-color: var(--card-bg);
+
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    transition: all 0.3s ease;
+}
+
+.destination-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow);
+}
+
+.destination-flag {
+    width: 100%;
+    height: 190px;
+
+    object-fit: cover;
+
+    background-color: var(--section-bg);
+}
+
+.destination-info {
+    padding: 23px;
+}
+
+.destination-info h4 {
+    color: var(--text-color);
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: 21px;
+    font-weight: 600;
+
+    margin-bottom: 15px;
+}
+
+.destination-detail {
+    color: var(--muted-text);
+
+    font-size: 13px;
+
+    margin-bottom: 10px;
+}
+
+.destination-detail i {
+    color: var(--orange);
+    margin-right: 8px;
+}
+
+.destination-region {
+    display: inline-block;
+
+    background-color: rgba(229, 138, 66, 0.12);
+
+    color: var(--coffee);
+
+    font-size: 11px;
+    font-weight: 600;
+
+    padding: 6px 12px;
+
+    border-radius: 20px;
+}
+
+[data-theme="dark"] .destination-region {
+    background-color: rgba(75, 0, 0, 0.4);
+    color: #D7B88C;
+}
+
+.api-note {
+    color: var(--muted-text);
+    font-size: 12px;
+}
+
+.api-note i {
+    color: var(--orange);
+    margin-right: 5px;
+}
+
+
+/* 9. ABOUT SECTION */
+
+.about-section {
+    background-color: var(--body-bg);
+}
+
+.about-image {
+    position: relative;
+}
+
+.about-image img {
+    width: 100%;
+    height: 480px;
+
+    object-fit: cover;
+
+    border-radius: 15px;
+}
+
+.about-image-label {
+    position: absolute;
+
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+
+    padding: 17px 20px;
+
+    display: flex;
+    justify-content: space-between;
+
+    background-color: rgba(17, 16, 20, 0.75);
+
+    color: #F5EBDD;
+
+    border-radius: 8px;
+
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.about-content h2 {
+    color: var(--text-color);
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: clamp(35px, 4vw, 48px);
+
+    margin: 20px 0;
+}
+
+.about-content h2 span {
+    color: var(--orange);
+    font-style: italic;
+}
+
+.about-content p {
+    color: var(--muted-text);
+
+    font-size: 15px;
+    line-height: 2;
+
+    margin-bottom: 18px;
+}
+
+.text-link {
+    display: inline-block;
+
+    color: var(--orange);
+
+    font-weight: 600;
+    font-size: 14px;
+
+    margin-top: 15px;
+}
+
+.text-link:hover {
+    color: var(--coffee);
+}
+
+
+/* 10. FAQ ACCORDION */
+
+.faq-section {
+    background-color: var(--section-bg);
+}
+
+.voyager-accordion {
+    max-width: 850px;
+    margin: auto;
+}
+
+.voyager-accordion .accordion-item {
+    background-color: var(--card-bg);
+
+    border: 1px solid var(--border-color);
+
+    margin-bottom: 15px;
+
+    border-radius: 10px !important;
+    overflow: hidden;
+}
+
+.voyager-accordion .accordion-button {
+    background-color: var(--card-bg);
+
+    color: var(--text-color);
+
+    padding: 22px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    box-shadow: none;
+}
+
+.voyager-accordion .accordion-button:not(.collapsed) {
+    color: var(--orange);
+}
+
+.voyager-accordion .accordion-button::after {
+    filter: sepia(1) saturate(2);
+}
+
+.voyager-accordion .accordion-body {
+    background-color: var(--card-bg);
+
+    color: var(--muted-text);
+
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+[data-theme="dark"] .voyager-accordion .accordion-button::after {
+    filter: invert(1);
+}
+
+
+/* 11. CONTACT SECTION */
+
+.contact-section {
+    background-color: var(--body-bg);
+}
+
+.contact-wrapper {
+    max-width: 850px;
+
+    margin: auto;
+
+    padding: 40px;
+
+    background-color: var(--card-bg);
+
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+
+    box-shadow: var(--shadow);
+}
+
+.contact-wrapper .form-label {
+    color: var(--text-color);
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.contact-wrapper .form-control {
+    background-color: var(--body-bg);
+
+    color: var(--text-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 8px;
+
+    padding: 13px 15px;
+
+    font-size: 14px;
+}
+
+.contact-wrapper .form-control::placeholder {
+    color: var(--muted-text);
+    opacity: 0.7;
+}
+
+.contact-wrapper .form-control:focus {
+    background-color: var(--body-bg);
+
+    color: var(--text-color);
+
+    border-color: var(--orange);
+
+    box-shadow: 0 0 0 3px rgba(229, 138, 66, 0.12);
+}
+
+.contact-wrapper textarea {
+    resize: vertical;
+}
+
+
+/* =========================================
+   12. FOOTER
+========================================= */
+
+.voyager-footer {
+    background-color: #30231E;
+
+    color: #F5EBDD;
+
+    padding: 70px 0 25px;
+}
+
+[data-theme="dark"] .voyager-footer {
+    background-color: #0B0A0D;
+}
+
+.footer-brand {
+    display: inline-block;
+
+    color: #F5EBDD;
+
+    font-size: 28px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 20px;
+}
+
+.footer-description {
+    max-width: 360px;
+
+    color: #C6B8AB;
+
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.voyager-footer h5 {
+    color: #F5EBDD;
+
+    font-size: 17px;
+
+    margin-bottom: 22px;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 13px;
+}
+
+.footer-links a {
+    color: #C6B8AB;
+    font-size: 13px;
+
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #ECA66E;
+}
+
+.social-links {
+    display: flex;
+    gap: 12px;
+
+    margin-top: 25px;
+}
+
+.social-links a {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    border-radius: 50%;
+
+    color: #F5EBDD;
+
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    background-color: #4B0000;
+    border-color: #4B0000;
+    color: #FFFFFF;
+}
+
+.footer-divider {
+    border-color: rgba(255, 255, 255, 0.15);
+
+    margin: 45px 0 25px;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.footer-bottom p {
+    color: #B8AAA0;
+
+    font-size: 12px;
+    margin: 0;
+}
+
+.footer-bottom i {
+    color: #E58A42;
+}
+
+
+/* 13. BACK TO TOP */
+
+.back-to-top {
+    position: fixed;
+
+    right: 25px;
+    bottom: 25px;
+
+    width: 45px;
+    height: 45px;
+
+    border: none;
+    border-radius: 50%;
+
+    background-color: var(--accent);
+    color: var(--accent-text);
+
+    font-size: 19px;
+
+    box-shadow: var(--shadow);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: all 0.3s ease;
+
+    z-index: 1000;
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    transform: translateY(-5px);
+}
+
+
+/* 14. RESPONSIVE DESIGN */
+
+@media (max-width: 991px) {
+
+    .navbar-collapse {
+        padding: 18px 0;
+    }
+
+    .nav-link {
+        margin: 8px 0;
+    }
+
+    .theme-toggle {
+        margin-top: 10px;
+    }
+
+    .hero-section {
+        min-height: 80vh;
+    }
+
+    .about-image img {
+        height: 400px;
+    }
+
+}
+
+@media (max-width: 767px) {
+
+    .section-padding {
+        padding: 75px 0;
+    }
+
+    .hero-section {
+        min-height: 75vh;
+        background-position: center;
+    }
+
+    .hero-content {
+        padding: 80px 12px;
+    }
+
+    .hero-content h1 {
+        font-size: 49px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+    }
+
+    .hero-tag {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .hero-bottom {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .section-heading {
+        margin-bottom: 40px;
+    }
+
+    .feature-card {
+        padding: 30px 22px;
+    }
+
+    .destination-flag {
+        height: 180px;
+    }
+
+    .contact-wrapper {
+        padding: 25px 18px;
+    }
+
+    .about-image img {
+        height: 350px;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .hero-content h1 {
+        font-size: 42px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .hero-bottom span:first-child {
+        display: none;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+
+}
+
+
+/* END OF VOYAGER CSS */
